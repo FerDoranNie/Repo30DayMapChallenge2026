@@ -193,7 +193,7 @@ Repo30DayMapChallenge2026/
 
 *8 ciudades · 1,979 km² de mancha urbana · 59% a ≤10 minutos caminando de un área verde · Monterrey (88%) y Guadalajara (83%) a la cabeza; León (33%) y Tijuana (41%) a la zaga*
 
-**Recorrido por las ocho ciudades (18 s, inicia en la CDMX):** [MP4](outputs/gallery/day21_openstreetmap_ciudades.mp4) · [GIF](outputs/gallery/day21_openstreetmap_ciudades.gif)
+**Recorrido por las ocho ciudades (30 s, inicia en la CDMX):** [MP4](outputs/gallery/day21_openstreetmap_ciudades.mp4) · [GIF](outputs/gallery/day21_openstreetmap_ciudades.gif)
 
 ### Día 22
 #### El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Proyección Oceánica de Spilhaus, polos y el engaño de Mercator

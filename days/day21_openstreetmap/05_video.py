@@ -37,8 +37,8 @@ _spec.loader.exec_module(p3)
 ORDEN = ["cdmx", "monterrey", "guadalajara", "queretaro", "merida", "puebla", "tijuana", "leon"]
 
 FPS = 25
-HOLD_S = 2.0
-FADE_S = 0.35
+HOLD_S = 3.15
+FADE_S = 0.70
 
 W_IN, H_IN, DPI = 10.8, 13.5, 100
 
@@ -220,6 +220,20 @@ def render_frames():
     return frames
 
 
+def barrido(a: Image.Image, b: Image.Image, pos: float, hueco: int = 70) -> Image.Image:
+    """Cortina de papel que barre de izquierda a derecha: la ciudad nueva entra limpia."""
+    ancho = a.size[0]
+    x = np.arange(ancho)[None, :, None].astype(np.float32)
+    arrA = np.asarray(a, dtype=np.float32)
+    arrB = np.asarray(b, dtype=np.float32)
+    crema = np.array(mpl.colors.to_rgb(p3.CREAM), dtype=np.float32).reshape(1, 1, 3) * 255.0
+
+    t1 = np.clip((pos - hueco - x) / 6.0 + 0.5, 0.0, 1.0)  # 1 = ciudad nueva
+    t2 = np.clip((pos - x) / 6.0 + 0.5, 0.0, 1.0)          # 1 = ya pasó la cortina
+    out = arrA * (1 - t2) + (arrB * t1 + crema * (t2 - t1))
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def main() -> None:
     frames = render_frames()
     if not frames:
@@ -227,25 +241,25 @@ def main() -> None:
 
     hold = max(1, int(HOLD_S * FPS))
     fade = max(1, int(FADE_S * FPS))
-    crema = Image.new("RGB", frames[0].size, p3.CREAM)
+    ancho = frames[0].size[0]
 
-    # secuencia: cada ciudad hace una breve cortina sobre el papel crema,
-    # así no se enciman los títulos de dos ciudades
+    # cada ciudad se sostiene y luego entra la siguiente con un barrido suave
     seq = []
     for i, img in enumerate(frames):
         seq.extend([img] * hold)
         if i < len(frames) - 1:
             for k in range(1, fade + 1):
-                seq.append(Image.blend(img, crema, k / (fade + 1)))
-            for k in range(fade, 0, -1):
-                seq.append(Image.blend(crema, frames[i + 1], k / (fade + 1)))
+                pos = (k / (fade + 1)) * (ancho + 140) - 70
+                seq.append(barrido(img, frames[i + 1], pos))
 
-    # GIF ligero: cada segundo frame, para no pesar tanto
+    # GIF: paleta global y fotogramas alternos, para que no parpadee ni pese de más
     gif_seq = seq[::2]
+    base_pal = gif_seq[0].quantize(colors=255, method=Image.MEDIANCUT)
+    gif_frames = [f.quantize(palette=base_pal, dither=Image.Dither.NONE) for f in gif_seq]
     gif_path = OUT / "day21_openstreetmap_ciudades.gif"
-    gif_seq[0].save(gif_path, save_all=True, append_images=gif_seq[1:],
-                    duration=int(2000 / FPS), loop=0, optimize=True)
-    print(f"GIF -> {gif_path} ({gif_path.stat().st_size/1e6:.1f} MB, {len(gif_seq)} frames)")
+    gif_frames[0].save(gif_path, save_all=True, append_images=gif_frames[1:],
+                       duration=int(2000 / FPS), loop=0, optimize=True)
+    print(f"GIF -> {gif_path} ({gif_path.stat().st_size/1e6:.1f} MB, {len(gif_frames)} frames)")
 
     mp4_path = OUT / "day21_openstreetmap_ciudades.mp4"
     try:
@@ -255,7 +269,7 @@ def main() -> None:
                                 macro_block_size=None) as writer:
             for img in seq:
                 writer.append_data(np.asarray(img))
-        print(f"MP4 -> {mp4_path} ({mp4_path.stat().st_size/1e6:.1f} MB)")
+        print(f"MP4 -> {mp4_path} ({mp4_path.stat().st_size/1e6:.1f} MB, {len(seq)/FPS:.1f} s)")
     except Exception as exc:  # noqa: BLE001
         print(f"  aviso: MP4 no disponible ({type(exc).__name__}: {str(exc)[:80]})")
 

@@ -57,6 +57,6 @@
 ## Salidas
 
 - `outputs/high_res/day21_openstreetmap_oasis_urbanos.png` / `outputs/gallery/day21_openstreetmap_oasis_urbanos.png`
-- `outputs/gallery/day21_openstreetmap_ciudades.mp4` / `outputs/gallery/day21_openstreetmap_ciudades.gif` (recorrido de 18 s por las ocho ciudades, con leyenda fija arriba a la derecha)
+- `outputs/gallery/day21_openstreetmap_ciudades.mp4` / `outputs/gallery/day21_openstreetmap_ciudades.gif` (recorrido de 30 s por las ocho ciudades, con leyenda fija arriba a la derecha)
 - `data/processed/day21/<ciudad>_hexes.csv`, `data/processed/day21/resumen_ciudades.csv`
 - `data/raw/day21/admin_<ciudad>.geojson` (límites de alcaldías y municipios)
