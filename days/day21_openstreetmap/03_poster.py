@@ -231,6 +231,7 @@ def draw_panel(ax, data, slug):
 
 
 def abreviar(nombre: str) -> str:
+    nombre = nombre.replace("Municipio de ", "").replace("Delegación ", "")
     reemplazos = {
         "Álvaro Obregón": "Á. Obregón",
         "Benito Juárez": "B. Juárez",

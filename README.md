@@ -53,7 +53,7 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **20** | 20 Nov | **Hexagons** | 🌍 Bio/Amb | ⭐ **El mosaico de la crisis y la vida: riqueza de vertebrados vs. huella de pérdida de cobertura arbórea en 11,854 hexágonos H3** | Python (`h3`, `rasterio`, `matplotlib`) + Map of Life & WRI/Google DeepMind | [`day20`](./days/day20_hexagons/) | ✅ Publicado |
 | **21** | 21 Nov | **OpenStreetMap** | 🇲🇽 México | ⭐ **Oasis urbanos: accesibilidad peatonal a áreas verdes en ocho ciudades de México** | Python (`osmnx`, `scipy`, `h3`, `geopandas`) + Overpass API | [`day21`](./days/day21_openstreetmap/) | ✅ Publicado |
 | **22** | 22 Nov | **Projections** | 🦜 Aves | ⭐ **El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Spilhaus, polos y el engaño de Mercator** (17 aves, 5,721 fijaciones) | Python (`pyproj` PROJ 9.8, `geopandas`, `rasterio`, `matplotlib`) + OBIS / OBIS-SEAMAP | [`day22`](./days/day22_projections/) | ✅ Publicado |
-| **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | Centro Vavilov: Razas nativas de maíz, chiles, cacao y Denominaciones de Origen | R / QGIS | [`day23`](./days/day23_senses_taste/) | ⏳ Pendiente |
+| **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | ⭐ **El Centro Vavilov del Sabor: 66 razas nativas de maíz, teocintle, chiles, cacao y las 18 Denominaciones de Origen** | Python (`geopandas`, `shapely`, `matplotlib`) + CONABIO, GBIF & IMPI | [`day23`](./days/day23_senses_taste/) | ✅ Publicado |
 | **24** | 24 Nov | **Network** | 🌍 Bio/Amb | Ríos conectados y fragmentados: Cuencas hidrográficas por orden de Strahler | R (`sf`, `ggplot2`) | [`day24`](./days/day24_network/) | ⏳ Pendiente |
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | Paisajes de crestas (*joyplot*) de anomalías térmicas / espectrogramas aviares | R (`ggridges`) | [`day25`](./days/day25_is_this_a_map/) | ⏳ Pendiente |
 | **26** | 26 Nov | **Water** | 🇲🇽 México | La sed de un país: Estrés hídrico y sobreexplotación de acuíferos en México | R (`sf`, `tmap`) | [`day26`](./days/day26_water/) | ⏳ Pendiente |
@@ -193,11 +193,19 @@ Repo30DayMapChallenge2026/
 
 *8 ciudades · 1,979 km² de mancha urbana · 59% a ≤10 minutos caminando de un área verde · Monterrey (88%) y Guadalajara (83%) a la cabeza; León (33%) y Tijuana (41%) a la zaga*
 
+**Recorrido por las ocho ciudades (18 s, inicia en la CDMX):** [MP4](outputs/gallery/day21_openstreetmap_ciudades.mp4) · [GIF](outputs/gallery/day21_openstreetmap_ciudades.gif)
+
 ### Día 22
 #### El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Proyección Oceánica de Spilhaus, polos y el engaño de Mercator
 ![Día 22](outputs/gallery/day22_projections_charran_artico.png)
 
 *17 individuos rastreados con geolocalizadores (5,721 fijaciones, de 71.6°N a 76.6°S, hasta 72,875 km) · Comparación entre Spilhaus (`+proj=spilhaus`), Acimutal Equivalente Polar (LAEA) y Mercator (`EPSG:3857`)*
+
+### Día 23
+#### El Centro Vavilov del Sabor: Agrobiodiversidad nativa y Denominaciones de Origen en México
+![Día 23](outputs/gallery/day23_senses_taste_vavilov.png)
+
+*66 razas nativas de maíz (11,526 colectas CONABIO SNIB-FY001, hasta 19 razas por hexágono), 236 colectas de teocintle silvestre, 6,162 de chiles Capsicum, 679 de cacao Theobroma y las 18 Denominaciones de Origen oficiales del IMPI*
 
 
 ---
