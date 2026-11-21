@@ -20,12 +20,13 @@ from pathlib import Path
 import geopandas as gpd
 import h3
 import matplotlib as mpl
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
-from matplotlib.patches import Rectangle
+from shapely import affinity
 from shapely.geometry import Polygon
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -114,13 +115,38 @@ def load_city(slug: str, bounds: gpd.GeoDataFrame):
 
     boundary = boundary.to_crs(6372)
     hgdf = hgdf.to_crs(6372)
-    return {"hexes": hgdf, "boundary": boundary, "resumen": resumen}
+
+    # límites administrativos (alcaldías en la CDMX, municipios en el resto).
+    # La clasificación interno/vecino se hace en metros, antes de pasar todo a km.
+    admin = None
+    ap = RAW / f"admin_{slug}.geojson"
+    if ap.exists():
+        try:
+            admin = gpd.read_file(ap).to_crs(6372)
+            admin = admin[admin.geometry.notna() & ~admin.geometry.is_empty].copy()
+            admin["area_km2"] = admin.geometry.area / 1e6
+            estudio = boundary.geometry.union_all()
+            admin["interno"] = (admin.geometry.intersection(estudio).area / admin.geometry.area) > 0.5
+        except Exception:  # noqa: BLE001
+            admin = None
+
+    # todo se dibuja en kilómetros para que coincida con la malla H3
+    if admin is not None:
+        admin["geometry"] = admin.geometry.apply(
+            lambda g: affinity.scale(g, 1 / 1000, 1 / 1000, origin=(0, 0))
+        )
+    boundary = boundary.copy()
+    boundary["geometry"] = boundary.geometry.apply(
+        lambda g: affinity.scale(g, 1 / 1000, 1 / 1000, origin=(0, 0))
+    )
+
+    return {"hexes": hgdf, "boundary": boundary, "resumen": resumen, "admin": admin}
 
 
 def draw_panel(ax, data, slug):
     boundary = data["boundary"]
     hgdf = data["hexes"]
-    res = data["resumen"]
+    admin = data.get("admin")
 
     ax.set_facecolor(PANEL)
     for sp in ax.spines.values():
@@ -128,19 +154,35 @@ def draw_panel(ax, data, slug):
         sp.set_linewidth(0.9)
         sp.set_zorder(30)
 
+    # municipios/alcaldías vecinas: sólo trazo, para dar contexto metropolitano
+    if admin is not None and len(admin):
+        fuera = admin[~admin["interno"]]
+        dentro = admin[admin["interno"]]
+        if len(fuera):
+            fuera.boundary.plot(ax=ax, color="#AEBCCB", linewidth=0.5, zorder=0.6)
     boundary.plot(ax=ax, facecolor=LAND, edgecolor="none", zorder=1)
 
     verts = [np.asarray(g.exterior.coords) / 1000.0 for g in hgdf.geometry]
     vals = hgdf["minutos"].to_numpy()
     pc = PolyCollection(verts, facecolors=CMAP(NORM(vals)), edgecolors="none", zorder=3, rasterized=True)
     ax.add_collection(pc)
-    boundary.boundary.plot(ax=ax, color="#7F93AC", linewidth=0.7, zorder=4)
 
     minx, miny, maxx, maxy = hgdf.total_bounds / 1000.0
     padx = (maxx - minx) * 0.025 + 0.5
     pady = (maxy - miny) * 0.025 + 0.5
     ax.set_xlim(minx - padx, maxx + padx)
     ax.set_ylim(miny - pady, maxy + pady)
+
+    # trazo de alcaldías / municipios sobre la trama de hexágonos
+    if admin is not None and len(admin):
+        if len(dentro) > 1:
+            # halo oscuro + línea clara: se lee tanto sobre verde como sobre arena
+            dentro.boundary.plot(ax=ax, color="#20303F", linewidth=0.9, alpha=0.45, zorder=5)
+            dentro.boundary.plot(ax=ax, color=CREAM, linewidth=0.45, alpha=0.95, zorder=5.1)
+        elif len(dentro) == 1:
+            dentro.boundary.plot(ax=ax, color="#8FA0B6", linewidth=0.5, alpha=0.8, zorder=5)
+    boundary.boundary.plot(ax=ax, color="#5D7089", linewidth=0.9, zorder=6)
+
     ax.set_aspect("equal")
     ax.set_xticks([])
     ax.set_yticks([])
@@ -148,18 +190,66 @@ def draw_panel(ax, data, slug):
     ax.set_ylabel("")
     ax.tick_params(left=False, bottom=False, labelleft=False, labelbottom=False)
 
-    # escala gráfica
+    # nombres de alcaldías (dentro) y municipios vecinos (fuera)
+    if admin is not None and len(admin):
+        etiqueta_dentro = len(dentro) > 1
+        x0l, x1l = ax.get_xlim()
+        y0l, y1l = ax.get_ylim()
+        mx, my = (x1l - x0l) * 0.07, (y1l - y0l) * 0.07
+        for _, r in admin.iterrows():
+            interno = bool(r["interno"])
+            if r["area_km2"] < (10 if interno else 45):
+                continue
+            if interno and not etiqueta_dentro:
+                continue
+            pt = r.geometry.representative_point()
+            if not (x0l + mx < pt.x < x1l - mx and y0l + my < pt.y < y1l - my):
+                continue
+            ax.text(
+                pt.x, pt.y, abreviar(r["nombre"]),
+                ha="center", va="center",
+                fontsize=4.0 if interno else 4.6,
+                color=CREAM if interno else "#5D7089",
+                fontfamily=BODY_FONT,
+                alpha=0.95 if interno else 0.9,
+                zorder=21,
+                clip_on=True,
+                path_effects=[pe.withStroke(linewidth=1.6, foreground="#16232F")] if interno
+                else [pe.withStroke(linewidth=1.5, foreground=CREAM)],
+            )
+
+    # escala gráfica con halo (se lee sobre cualquier trama)
     x0, y0 = minx - padx * 0.3, miny - pady * 0.42
-    ax.plot([x0, x0 + 5], [y0, y0], color=INK, lw=2.4, solid_capstyle="butt", zorder=20)
+    ax.plot([x0, x0 + 5], [y0, y0], color=CREAM, lw=4.2, solid_capstyle="butt", zorder=19, alpha=0.9)
+    ax.plot([x0, x0 + 5], [y0, y0], color=INK, lw=2.2, solid_capstyle="butt", zorder=20)
     for xx in (x0, x0 + 5):
+        ax.plot([xx, xx], [y0 - 0.5, y0 + 0.5], color=CREAM, lw=3.0, zorder=19, alpha=0.9)
         ax.plot([xx, xx], [y0 - 0.5, y0 + 0.5], color=INK, lw=1.0, zorder=20)
-    ax.text(x0 + 2.5, y0 + 0.85, "5 km", ha="center", va="bottom", fontsize=5.6,
-            color=INK, fontfamily=BODY_FONT, zorder=20)
+    ax.text(x0 + 2.5, y0 + 0.8, "5 km", ha="center", va="bottom", fontsize=5.6,
+            color=INK, fontfamily=BODY_FONT, zorder=20,
+            path_effects=[pe.withStroke(linewidth=2.0, foreground=CREAM)])
+
+
+def abreviar(nombre: str) -> str:
+    reemplazos = {
+        "Álvaro Obregón": "Á. Obregón",
+        "Benito Juárez": "B. Juárez",
+        "Cuajimalpa de Morelos": "Cuajimalpa",
+        "Gustavo A. Madero": "G.A. Madero",
+        "Magdalena Contreras": "M. Contreras",
+        "Miguel Hidalgo": "M. Hidalgo",
+        "Venustiano Carranza": "V. Carranza",
+        "San Pedro Garza García": "S.P. Garza García",
+        "San Nicolás de los Garza": "S.N. de los Garza",
+        "Santiago de Querétaro": "Querétaro",
+        "León de los Aldama": "León",
+    }
+    return reemplazos.get(nombre, nombre.split(" de ")[0] if len(nombre) > 18 else nombre)
 
 
 def draw_ranking(ax, tabla: pd.DataFrame):
     ax.set_facecolor(CREAM)
-    ax.set_xlim(0, 108)
+    ax.set_xlim(0, 120)
     ax.set_ylim(-0.9, len(tabla) + 0.15)
     for sp in ax.spines.values():
         sp.set_visible(False)
@@ -184,39 +274,6 @@ def draw_ranking(ax, tabla: pd.DataFrame):
     ax.set_xlabel("% de la mancha urbana", fontsize=6.4, color=MUTED, fontfamily=BODY_FONT, labelpad=2)
 
 
-def draw_scatter(ax, tabla: pd.DataFrame):
-    """Cobertura medida vs. densidad de áreas verdes mapeadas en OSM."""
-    x = tabla["verde_pct_urbano"].to_numpy()
-    y = tabla["pct_10min"].to_numpy()
-    rho = np.corrcoef(np.argsort(np.argsort(x)), np.argsort(np.argsort(y)))[0, 1]
-
-    ax.set_facecolor(CREAM)
-    for sp in ax.spines.values():
-        sp.set_color("#D9D3C4")
-        sp.set_linewidth(0.6)
-    ax.set_xlim(0, max(x) * 1.25 + 1)
-    ax.set_ylim(0, 100)
-    ax.tick_params(labelsize=6, colors=MUTED, length=2, width=0.5)
-    ax.grid(color="#E7E1D2", lw=0.5, zorder=0)
-    ax.set_axisbelow(True)
-    ax.set_xlabel("Áreas verdes mapeadas (% de la mancha urbana)", fontsize=6.4, color=MUTED,
-                  fontfamily=BODY_FONT, labelpad=3)
-    ax.set_ylabel("% de mancha a ≤10 min", fontsize=6.4, color=MUTED, fontfamily=BODY_FONT,
-                  labelpad=3)
-
-    ax.scatter(x, y, s=46, color=CMAP(NORM(y)), edgecolor=CREAM, linewidth=0.9, zorder=4)
-    desplazamientos = {"guadalajara": (6, 3), "merida": (6, -8), "puebla": (6, 4),
-                       "leon": (6, 4), "tijuana": (6, 4), "queretaro": (-6, 6),
-                       "monterrey": (-6, -12), "cdmx": (6, 5)}
-    for xi, yi, slug in zip(x, y, tabla["ciudad"]):
-        dx, dy = desplazamientos.get(slug, (5, 4))
-        ax.annotate(CITY_NAMES.get(slug, slug), (xi, yi), xytext=(dx, dy),
-                    textcoords="offset points", fontsize=5.8, color=SLATE,
-                    fontfamily=BODY_FONT, ha="left" if dx > 0 else "right")
-    ax.text(0.98, 0.06, f"ρ de Spearman = {rho:.2f}", transform=ax.transAxes, ha="right",
-            va="bottom", fontsize=6.2, color=MUTED, fontfamily=BODY_FONT)
-
-
 def draw_legend(fig, rect):
     cax = fig.add_axes(rect)
     cb = mpl.colorbar.ColorbarBase(cax, cmap=CMAP, norm=NORM, orientation="horizontal")
@@ -239,7 +296,6 @@ def main() -> None:
         raise SystemExit("No hay datos procesados todavía en data/processed/day21/")
 
     tabla = pd.DataFrame([d["resumen"] for d in data.values()]).sort_values("pct_10min", ascending=False)
-    hexes_all = pd.concat([d["hexes"] for d in data.values()], ignore_index=True)
     print(tabla[["ciudad", "hexes_urbanos", "pct_5min", "pct_10min", "pct_desierto", "min_mediana"]].to_string(index=False))
 
     fig = plt.figure(figsize=(15, 15.4), facecolor=CREAM)
@@ -294,26 +350,41 @@ def main() -> None:
     fig.add_artist(mpl.lines.Line2D([0.05, 0.95], [0.352, 0.352], color=FRAME, lw=0.6))
 
     # ---------------- banda inferior ----------------
-    ax_rank = fig.add_axes([0.115, 0.090, 0.36, 0.19])
+    ax_rank = fig.add_axes([0.105, 0.085, 0.44, 0.205])
     draw_ranking(ax_rank, tabla)
-    fig.text(0.115, 0.325, "Ranking nacional", fontsize=11.5, fontweight="bold", color=INK,
+    fig.text(0.105, 0.328, "Ranking nacional", fontsize=12, fontweight="bold", color=INK,
              fontfamily=TITLE_FONT, va="bottom", ha="left")
-    fig.text(0.115, 0.315, "Tiempo de caminata al área verde más cercana", fontsize=7,
-             color=MUTED, fontfamily=BODY_FONT, va="bottom", ha="left")
-
-    fig.text(0.575, 0.325, "Acceso vs. mapeo de áreas verdes", fontsize=11.5, fontweight="bold",
-             color=INK, fontfamily=TITLE_FONT, va="bottom", ha="left")
-    fig.text(0.575, 0.315, "Cada punto es una ciudad; el eje horizontal mide cuánto verde hay mapeado",
+    fig.text(0.105, 0.316, "Porcentaje de la mancha urbana según minutos caminando al área verde más cercana",
              fontsize=7, color=MUTED, fontfamily=BODY_FONT, va="bottom", ha="left")
-    ax_dist = fig.add_axes([0.630, 0.152, 0.280, 0.128])
-    draw_scatter(ax_dist, tabla)
 
-    draw_legend(fig, [0.575, 0.098, 0.235, 0.015])
+    # leyenda y cifras clave
+    fig.text(0.640, 0.328, "Cómo leer el mapa", fontsize=12, fontweight="bold",
+             color=INK, fontfamily=TITLE_FONT, va="bottom", ha="left")
+    fig.text(0.640, 0.316, "Cada hexágono (~0.74 km²) resume la mediana de sus nodos de red peatonal",
+             fontsize=7, color=MUTED, fontfamily=BODY_FONT, va="bottom", ha="left")
+    draw_legend(fig, [0.640, 0.278, 0.300, 0.016])
+    fig.text(0.640, 0.258,
+             "Verde = oasis urbano (≤10 min)   ·   Ladrillo = desierto verde (>15 min)\n"
+             "Pale azul = fuera del tejido urbano analizado   ·   Líneas claras = alcaldías / municipios",
+             fontsize=6.4, color=SLATE, fontfamily=BODY_FONT, va="top", linespacing=1.7)
 
-    fig.text(0.575, 0.072,
-             "Verde = oasis urbano (≤10 min) · Ladrillo = desierto verde (>15 min)\n"
-             "Azul = fuera del tejido urbano analizado · Fuente: OpenStreetMap",
-             fontsize=6.4, color=SLATE, fontfamily=BODY_FONT, va="top", linespacing=1.6)
+    total_km2 = float(tabla["area_urbana_km2"].sum())
+    pond = lambda col: float((tabla[col] * tabla["area_urbana_km2"]).sum() / total_km2)  # noqa: E731
+    cifras = [
+        ("≤5 min caminando", f"{pond('pct_5min'):.0f}%"),
+        ("≤10 min caminando", f"{pond('pct_10min'):.0f}%"),
+        ("desierto verde (>15 min)", f"{pond('pct_desierto'):.0f}%"),
+    ]
+    for i, (etiqueta, valor) in enumerate(cifras):
+        x = 0.640 + i * 0.105
+        fig.text(x, 0.196, valor, fontsize=17, fontweight="bold", color=INK,
+                 fontfamily=TITLE_FONT, va="top", ha="left")
+        fig.text(x, 0.168, etiqueta, fontsize=5.9, color=MUTED, fontfamily=BODY_FONT,
+                 va="top", ha="left", linespacing=1.4)
+
+    fig.text(0.640, 0.108,
+             f"{len(tabla)} ciudades · {total_km2:,.0f} km² de mancha urbana analizada",
+             fontsize=6.6, color=SLATE, fontfamily=BODY_FONT, va="top", ha="left")
 
     # ---------------- pie ----------------
     fig.add_artist(mpl.lines.Line2D([0.05, 0.95], [0.058, 0.058], color=FRAME, lw=0.6))

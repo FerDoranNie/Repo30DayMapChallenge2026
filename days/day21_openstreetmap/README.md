@@ -4,7 +4,7 @@
 - **Concepto del mapa:** *Oasis urbanos* — accesibilidad peatonal a parques y áreas verdes en ocho ciudades de México
 - **Fuentes de datos:**
   - **OpenStreetMap** vía Overpass API (© OpenStreetMap contributors, ODbL): red caminable (`footway`, `pedestrian`, `living_street`, `residential`, `unclassified`, `path`, `steps`), conectoras viales (`primary`, `secondary`, `tertiary`, `trunk`, `service`) y polígonos de áreas verdes (`leisure=park|garden|playground`, `landuse=forest|meadow|recreation_ground|village_green|grass con nombre`, `natural=wood`). Se excluyen reservas naturales y sierras protegidas, que no son espacio verde urbano.
-  - **Límites municipales:** Nominatim / OSM (`admin_level=8`); para la Ciudad de México se usa el límite de la entidad (relación 1376330).
+  - **Límites administrativos:** Nominatim / OSM; polígonos de alcaldías y municipios (`boundary=administrative`, `admin_level=6`). Para la Ciudad de México se usa el límite de la entidad (relación 1376330) y sus 16 alcaldías.
 
 ## Notas y Metodología
 
@@ -23,7 +23,8 @@
 
 3. **Póster (`03_poster.py`):**
    - Ocho ciudades en pequeños múltiplos con proyección métrica (EPSG:6372), escala gráfica y porcentaje de mancha urbana a ≤10 minutos.
-   - Ranking nacional de cobertura, panel de **acceso vs. densidad de áreas verdes mapeadas** (para separar accesibilidad real de cobertura de mapeo) y leyenda continua.
+   - Ranking nacional de cobertura por rangos de tiempo (≤5, 5–10, 10–15 y >15 min) y bloque de lectura con leyenda continua y cifras ponderadas por área.
+   - Los paneles incorporan los **polígonos de alcaldías (CDMX) y municipios** (`01d_download_admin.py`, `boundary=administrative`, `admin_level=6`): se dibujan como líneas claras con halo sobre la trama y como líneas tenues los municipios vecinos, que dan contexto metropolitano.
    - Estilo atlas: papel crema (`#F7F4EB`), marco azul atlas pálido (`#DCE6F2`), trama urbana en piedra clara y escala verde → ladrillo para el gradiente oasis → desierto.
 
 ## Hallazgos principales
@@ -40,9 +41,9 @@
 | León | 220 | 13 % | 33 % | 52 % | 15.7 |
 
 - **1,979 km² de mancha urbana** analizada en ocho ciudades: **59 % está a ≤10 minutos caminando** de un área verde y **35 % a ≤5 minutos**.
-- El patrón dominante es **centro–periferia**: el oasis verde se concentra en el centro histórico y los corredores consolidados, mientras la periferia de crecimiento reciente (y las zonas de pendiente o barranca) concentra el "desierto verde".
+- El patrón dominante es **centro–periferia**: el oasis verde se concentra en los centros históricos y los corredores consolidados, mientras la periferia de crecimiento reciente (y las zonas de pendiente o barranca) concentra el "desierto verde". En la CDMX el contraste se lee alcaldía por alcaldía: el poniente y el centro concentran el verde, y el oriente (Iztapalapa, Tláhuac) el déficit.
 - **Monterrey, Guadalajara y Querétaro** aparecen como las ciudades mejor servidas (81–88 % a ≤10 min); **León, Tijuana y Puebla** como las más críticas (33–44 %).
-- El panel de **acceso vs. mapeo** (ρ de Spearman = 0.32) muestra que parte de la diferencia entre ciudades es también **densidad de mapeo de áreas verdes en OSM**: León y Puebla tienen menos de 4 % de su mancha urbana con verde mapeado, frente a 37 % en la CDMX o 36 % en Monterrey. La comparación entre ciudades debe leerse con esa cautela.
+- El panel de **acceso vs. mapeo** mostró que parte de la diferencia entre ciudades es también **densidad de mapeo de áreas verdes en OSM**: León y Puebla tienen menos de 4 % de su mancha urbana con verde mapeado, frente a 37 % en la CDMX o 36 % en Monterrey. La comparación entre ciudades debe leerse con esa cautela.
 
 
 ## Advertencias de interpretación
@@ -57,3 +58,4 @@
 
 - `outputs/high_res/day21_openstreetmap_oasis_urbanos.png` / `outputs/gallery/day21_openstreetmap_oasis_urbanos.png`
 - `data/processed/day21/<ciudad>_hexes.csv`, `data/processed/day21/resumen_ciudades.csv`
+- `data/raw/day21/admin_<ciudad>.geojson` (límites de alcaldías y municipios)
