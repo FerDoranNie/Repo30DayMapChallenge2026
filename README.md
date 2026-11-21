@@ -51,8 +51,8 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **18** | 18 Nov | **NULL** | 🌍 Bio/Amb | Terra Incognita Biológica: Vacíos de muestreo (`NULL` en GBIF) en zonas de alta vegetación | R (`terra`, `sf`, `ggplot2`, `patchwork`) + Python (`requests`) | [`day18`](./days/day18_null/) | ✅ Publicado |
 | **19** | 19 Nov | **Senses: Smell** | 🇲🇽 México | ¿A qué huele la Ciudad de México? Paisaje olfativo urbano (50,152 comercios DENUE vs. 940.6 t COVs RETC 2024) | R (`sf`, `data.table`, `ggplot2`, `patchwork`, `ragg`) + Python | [`day19`](./days/day19_senses_smell/) | ✅ Publicado |
 | **20** | 20 Nov | **Hexagons** | 🌍 Bio/Amb | ⭐ **El mosaico de la crisis y la vida: riqueza de vertebrados vs. huella de pérdida de cobertura arbórea en 11,854 hexágonos H3** | Python (`h3`, `rasterio`, `matplotlib`) + Map of Life & WRI/Google DeepMind | [`day20`](./days/day20_hexagons/) | ✅ Publicado |
-| **21** | 21 Nov | **OpenStreetMap** | 🇲🇽 México | Oasis urbanos: Accesibilidad peatonal a áreas verdes en ciudades de México | Python (`osmnx`) | [`day21`](./days/day21_openstreetmap/) | ⏳ Pendiente |
-| **22** | 22 Nov | **Projections** | 🦜 Aves | El mundo visto por el Charrán Ártico (*Sterna paradisaea*) de polo a polo | R (`sf`) | [`day22`](./days/day22_projections/) | ⏳ Pendiente |
+| **21** | 21 Nov | **OpenStreetMap** | 🇲🇽 México | ⭐ **Oasis urbanos: accesibilidad peatonal a áreas verdes en ocho ciudades de México** | Python (`osmnx`, `scipy`, `h3`, `geopandas`) + Overpass API | [`day21`](./days/day21_openstreetmap/) | ✅ Publicado |
+| **22** | 22 Nov | **Projections** | 🦜 Aves | ⭐ **El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Spilhaus, polos y el engaño de Mercator** (17 aves, 5,721 fijaciones) | Python (`pyproj` PROJ 9.8, `geopandas`, `rasterio`, `matplotlib`) + OBIS / OBIS-SEAMAP | [`day22`](./days/day22_projections/) | ✅ Publicado |
 | **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | Centro Vavilov: Razas nativas de maíz, chiles, cacao y Denominaciones de Origen | R / QGIS | [`day23`](./days/day23_senses_taste/) | ⏳ Pendiente |
 | **24** | 24 Nov | **Network** | 🌍 Bio/Amb | Ríos conectados y fragmentados: Cuencas hidrográficas por orden de Strahler | R (`sf`, `ggplot2`) | [`day24`](./days/day24_network/) | ⏳ Pendiente |
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | Paisajes de crestas (*joyplot*) de anomalías térmicas / espectrogramas aviares | R (`ggridges`) | [`day25`](./days/day25_is_this_a_map/) | ⏳ Pendiente |
@@ -186,6 +186,18 @@ Repo30DayMapChallenge2026/
 ![Día 20](outputs/gallery/day20_hexagons_crisis_y_vida.png)
 
 *11,854 hexágonos H3 · 48% de la tierra de alta riqueza ya muestra huella de pérdida · 1,623 hexágonos en el frente crítico*
+
+### Día 21
+#### Oasis urbanos: accesibilidad peatonal a áreas verdes en ocho ciudades de México
+![Día 21](outputs/gallery/day21_openstreetmap_oasis_urbanos.png)
+
+*8 ciudades · 1,979 km² de mancha urbana · 59% a ≤10 minutos caminando de un área verde · Monterrey (88%) y Guadalajara (83%) a la cabeza; León (33%) y Tijuana (41%) a la zaga*
+
+### Día 22
+#### El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Proyección Oceánica de Spilhaus, polos y el engaño de Mercator
+![Día 22](outputs/gallery/day22_projections_charran_artico.png)
+
+*17 individuos rastreados con geolocalizadores (5,721 fijaciones, de 71.6°N a 76.6°S, hasta 72,875 km) · Comparación entre Spilhaus (`+proj=spilhaus`), Acimutal Equivalente Polar (LAEA) y Mercator (`EPSG:3857`)*
 
 
 ---
