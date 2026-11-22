@@ -56,7 +56,7 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | ⭐ **El Centro Vavilov del Sabor: 66 razas nativas de maíz, teocintle, chiles, cacao y las 18 Denominaciones de Origen** | Python (`geopandas`, `shapely`, `matplotlib`) + CONABIO, GBIF & IMPI | [`day23`](./days/day23_senses_taste/) | ✅ Publicado |
 | **24** | 24 Nov | **Network** | 🌍 Bio/Amb | Ríos conectados y fragmentados: Cuencas hidrográficas por orden de Strahler | R (`sf`, `ggplot2`) | [`day24`](./days/day24_network/) | ⏳ Pendiente |
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | ⭐ **¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera** (48,330 muestras de altitud) | Python (`numpy`, `scipy`, `rasterio`, `matplotlib`, `Pillow`) + AWS Terrain Tiles | [`day25`](./days/day25_is_this_a_map/) | ✅ Publicado |
-| **26** | 26 Nov | **Water** | 🇲🇽 México | La sed de un país: Estrés hídrico y sobreexplotación de acuíferos en México | R (`sf`, `tmap`) | [`day26`](./days/day26_water/) | ⏳ Pendiente |
+| **26** | 26 Nov | **Water** | 🇲🇽 México | ⭐ **La sed de un país: 286 de los 653 acuíferos sin agua disponible, 9,316 hm³/año de déficit y 77.6 millones de personas encima** | Python (`geopandas`, `matplotlib`, `shapely`) + CONAGUA, SEMARNAT & INEGI | [`day26`](./days/day26_water/) | ✅ Publicado |
 | **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | Exploración masiva de biodiversidad con DuckDB Spatial + Lonboard / MapLibre | Python (`lonboard`) | [`day27`](./days/day27_new_tool/) | ⏳ Pendiente |
 | **28** | 28 Nov | **Senses: Feeling** | 🇲🇽 México | Islas de calor urbano y vulnerabilidad térmica en ciudades mexicanas | Python / R (`terra`) | [`day28`](./days/day28_senses_feeling/) | ⏳ Pendiente |
 | **29** | 29 Nov | **Raster** | 🌍 Bio/Amb | Altura del dosel forestal y relieve sombreado en bosques mesófilos | R (`terra`, `rayshader`) | [`day29`](./days/day29_raster/) | ⏳ Pendiente |
@@ -212,6 +212,12 @@ Repo30DayMapChallenge2026/
 ![Día 25](outputs/gallery/day25_is_this_a_map_crestas.png)
 
 *45 perfiles de latitud (cada 0.4°) de un DEM de ~1 km: 48,330 muestras de altitud apiladas de norte a sur, sin fronteras ni costas dibujadas. El mar es el papel; la costa emerge del relieve.*
+
+### Día 26
+#### La sed de un país: 286 de los 653 acuíferos de México no tienen agua disponible
+![Día 26](outputs/gallery/day26_water_sed_de_un_pais.png)
+
+*286 acuíferos (44%) sin disponibilidad · 107 sobreexplotados · 9,316 hm³/año de déficit · 77.6 millones de personas viven sobre ellos · Río Bravo concentra 40% del déficit nacional*
 
 
 ---
