@@ -55,7 +55,7 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **22** | 22 Nov | **Projections** | 🦜 Aves | ⭐ **El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Spilhaus, polos y el engaño de Mercator** (17 aves, 5,721 fijaciones) | Python (`pyproj` PROJ 9.8, `geopandas`, `rasterio`, `matplotlib`) + OBIS / OBIS-SEAMAP | [`day22`](./days/day22_projections/) | ✅ Publicado |
 | **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | ⭐ **El Centro Vavilov del Sabor: 66 razas nativas de maíz, teocintle, chiles, cacao y las 18 Denominaciones de Origen** | Python (`geopandas`, `shapely`, `matplotlib`) + CONABIO, GBIF & IMPI | [`day23`](./days/day23_senses_taste/) | ✅ Publicado |
 | **24** | 24 Nov | **Network** | 🌍 Bio/Amb | Ríos conectados y fragmentados: Cuencas hidrográficas por orden de Strahler | R (`sf`, `ggplot2`) | [`day24`](./days/day24_network/) | ⏳ Pendiente |
-| **25** | 25 Nov | **Is this a map?** | 💡 Curioso | Paisajes de crestas (*joyplot*) de anomalías térmicas / espectrogramas aviares | R (`ggridges`) | [`day25`](./days/day25_is_this_a_map/) | ⏳ Pendiente |
+| **25** | 25 Nov | **Is this a map?** | 💡 Curioso | ⭐ **¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera** (48,330 muestras de altitud) | Python (`numpy`, `scipy`, `rasterio`, `matplotlib`, `Pillow`) + AWS Terrain Tiles | [`day25`](./days/day25_is_this_a_map/) | ✅ Publicado |
 | **26** | 26 Nov | **Water** | 🇲🇽 México | La sed de un país: Estrés hídrico y sobreexplotación de acuíferos en México | R (`sf`, `tmap`) | [`day26`](./days/day26_water/) | ⏳ Pendiente |
 | **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | Exploración masiva de biodiversidad con DuckDB Spatial + Lonboard / MapLibre | Python (`lonboard`) | [`day27`](./days/day27_new_tool/) | ⏳ Pendiente |
 | **28** | 28 Nov | **Senses: Feeling** | 🇲🇽 México | Islas de calor urbano y vulnerabilidad térmica en ciudades mexicanas | Python / R (`terra`) | [`day28`](./days/day28_senses_feeling/) | ⏳ Pendiente |
@@ -206,6 +206,12 @@ Repo30DayMapChallenge2026/
 ![Día 23](outputs/gallery/day23_senses_taste_vavilov.png)
 
 *66 razas nativas de maíz (11,526 colectas CONABIO SNIB-FY001, hasta 19 razas por hexágono), 236 colectas de teocintle silvestre, 6,162 de chiles Capsicum, 679 de cacao Theobroma y las 18 Denominaciones de Origen oficiales del IMPI*
+
+### Día 25
+#### ¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera
+![Día 25](outputs/gallery/day25_is_this_a_map_crestas.png)
+
+*45 perfiles de latitud (cada 0.4°) de un DEM de ~1 km: 48,330 muestras de altitud apiladas de norte a sur, sin fronteras ni costas dibujadas. El mar es el papel; la costa emerge del relieve.*
 
 
 ---
