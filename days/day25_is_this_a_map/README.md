@@ -24,8 +24,8 @@
 ## Hallazgos
 
 - La silueta del país **emerge sin dibujar una sola frontera**: la costa se reconoce por el borde de las crestas y el mar por el papel desnudo.
-- El **Golfo de California** parte la lámina en dos cadenas: la península de Baja California (~1,800 m máx.) corre paralela a la Sierra Madre Occidental sin tocarla.
-- La **península de Yucatán** aparece como una pila de líneas casi planas (máx. ~200 m): una losa de caliza frente a la cordillera volcánica.
+- El **Golfo de California** parte la lámina en dos cadenas: la península de Baja California (~2,800 m máx.) corre paralela a la Sierra Madre Occidental sin tocarla.
+- La **península de Yucatán** aparece como una pila de líneas casi planas (máx. ~350 m): una losa de caliza frente a la cordillera volcánica.
 - El **Eje Neovolcánico** concentra las cumbres >4,000 m y se ve como el tramo de crestas más alto de la lámina; el punto más alto de la malla (5,483 m, Pico de Orizaba) queda a 19.03°N, 97.27°O.
 - **48,330 muestras de altitud** (45 crestas × 1,074 puntos) bastan para reconstruir el relieve del país como una imagen.
 
