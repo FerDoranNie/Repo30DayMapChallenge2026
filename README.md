@@ -54,7 +54,7 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **21** | 21 Nov | **OpenStreetMap** | 🇲🇽 México | ⭐ **Oasis urbanos: accesibilidad peatonal a áreas verdes en ocho ciudades de México** | Python (`osmnx`, `scipy`, `h3`, `geopandas`) + Overpass API | [`day21`](./days/day21_openstreetmap/) | ✅ Publicado |
 | **22** | 22 Nov | **Projections** | 🦜 Aves | ⭐ **El mundo visto por el Charrán Ártico (*Sterna paradisaea*): Spilhaus, polos y el engaño de Mercator** (17 aves, 5,721 fijaciones) | Python (`pyproj` PROJ 9.8, `geopandas`, `rasterio`, `matplotlib`) + OBIS / OBIS-SEAMAP | [`day22`](./days/day22_projections/) | ✅ Publicado |
 | **23** | 23 Nov | **Senses: Taste** | 🇲🇽 México | ⭐ **El Centro Vavilov del Sabor: 66 razas nativas de maíz, teocintle, chiles, cacao y las 18 Denominaciones de Origen** | Python (`geopandas`, `shapely`, `matplotlib`) + CONABIO, GBIF & IMPI | [`day23`](./days/day23_senses_taste/) | ✅ Publicado |
-| **24** | 24 Nov | **Network** | 🌍 Bio/Amb | Ríos conectados y fragmentados: Cuencas hidrográficas por orden de Strahler | R (`sf`, `ggplot2`) | [`day24`](./days/day24_network/) | ⏳ Pendiente |
+| **24** | 24 Nov | **Network** | 🌍 Bio/Amb | ⭐ **Las arterias fracturadas de la Tierra: ríos conectados y fragmentados por orden de Strahler (8.48 M tramos, 35.85 M km)** | Python (`shapely`, `pyarrow`, `geopandas`, `pyproj`, `matplotlib`) + HydroRIVERS & Free-Flowing Rivers | [`day24`](./days/day24_network/) | ✅ Publicado |
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | ⭐ **¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera** (48,330 muestras de altitud) | Python (`numpy`, `scipy`, `rasterio`, `matplotlib`, `Pillow`) + AWS Terrain Tiles | [`day25`](./days/day25_is_this_a_map/) | ✅ Publicado |
 | **26** | 26 Nov | **Water** | 🇲🇽 México | ⭐ **La sed de un país: 286 de los 653 acuíferos sin agua disponible, 9,316 hm³/año de déficit y 77.6 millones de personas encima** | Python (`geopandas`, `matplotlib`, `shapely`) + CONAGUA, SEMARNAT & INEGI | [`day26`](./days/day26_water/) | ✅ Publicado |
 | **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | Exploración masiva de biodiversidad con DuckDB Spatial + Lonboard / MapLibre | Python (`lonboard`) | [`day27`](./days/day27_new_tool/) | ⏳ Pendiente |
@@ -207,6 +207,14 @@ Repo30DayMapChallenge2026/
 
 *66 razas nativas de maíz (11,526 colectas CONABIO SNIB-FY001, hasta 19 razas por hexágono), 236 colectas de teocintle silvestre, 6,162 de chiles Capsicum, 679 de cacao Theobroma y las 18 Denominaciones de Origen oficiales del IMPI*
 
+### Día 24
+#### Las arterias fracturadas de la Tierra: Ríos conectados y fragmentados por orden de Strahler
+![Día 24](outputs/gallery/day24_network_rios_strahler.png)
+
+*8,477,883 tramos fluviales (35.85 millones de km, órdenes de Strahler 1 a 10) e Índice de Conectividad Fluvial (CSI, Grill et al., Nature 2019) · 95.2% de los arroyos de cabecera (orden 1) fluyen libres frente a solo 24.4% en las grandes arterias de orden 9 · Solo 90 de los 246 ríos >1,000 km (36.6%) conservan flujo libre continuo · Comparativa anatómica: Amazonas (ord. 10, 94.8% libre), Misisipi (ord. 9, 98.3% fragmentado en ord. ≥6), Grijalva–Usumacinta (ord. 8, Usumacinta libre vs. Grijalva con 4 hidroeléctricas) y Lerma–Chapala–Santiago (ord. 6, 100% fragmentado en ord. ≥6)*
+
+**Mapas extras independientes (sin gráficas):** [Ríos del mundo por orden de Strahler](outputs/gallery/day24_network_mundo_strahler.png) · [Cuenca del Amazonas](outputs/gallery/day24_network_region_amazonas.png) · [Cuenca del Misisipi](outputs/gallery/day24_network_region_misisipi.png) · [Cuenca Grijalva–Usumacinta](outputs/gallery/day24_network_region_grijalva_usumacinta.png) · [Cuenca Lerma–Chapala–Santiago](outputs/gallery/day24_network_region_lerma_santiago.png)
+
 ### Día 25
 #### ¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera
 ![Día 25](outputs/gallery/day25_is_this_a_map_crestas.png)
@@ -218,6 +226,8 @@ Repo30DayMapChallenge2026/
 ![Día 26](outputs/gallery/day26_water_sed_de_un_pais.png)
 
 *286 acuíferos (44%) sin disponibilidad · 107 sobreexplotados · 9,316 hm³/año de déficit · 77.6 millones de personas viven sobre ellos · Río Bravo concentra 40% del déficit nacional*
+
+**Variante Sankey:** [ver versión con los diez mayores déficits conectados al mapa](outputs/gallery/day26_water_sed_sankey.png)
 
 
 ---

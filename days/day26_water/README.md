@@ -7,6 +7,8 @@
 - **Salidas:**
   - Alta resolución: `outputs/high_res/day26_water_sed_de_un_pais.png` (5400 × 3480 px)
   - Galería: `outputs/gallery/day26_water_sed_de_un_pais.png` (1800 px de ancho)
+  - Variante Sankey (alta resolución): `outputs/high_res/day26_water_sed_sankey.png`
+  - Variante Sankey (galería): `outputs/gallery/day26_water_sed_sankey.png`
 
 ## Fuentes de Datos
 
@@ -22,6 +24,10 @@
 - **Población:** las 300 mil localidades del AGEEML se intersectan con los acuíferos y se suma `POB_TOTAL`. El total capturado sobre los 653 acuíferos es **125.8 millones de habitantes** (99.8% del Censo 2020), lo que valida el método; **77.6 millones (62%)** viven sobre acuíferos sin disponibilidad.
 - **Superficies:** calculadas en `EPSG:6372`; los 286 acuíferos en déficit suman **792,616 km²** (41% de la superficie con acuíferos definidos).
 - **Composición:** póster 18 × 11.6 in a 300 dpi; lienzo crema, panel oceánico azul atlas, rampa terracota para el déficit y trama para la sobreexplotación. Se añaden barra de escala, etiquetas de los acuíferos mayores y una cifra destacada (Río Bravo concentra 40% del déficit).
+
+## Variante Sankey
+
+`04_plot_map_sankey.py` recompone la lámina: el mapa completo de los 653 acuíferos queda a la izquierda y los diez mayores déficits a la derecha, como barras ordenadas. Cada uno de los diez acuíferos se marca con un punto y una guía punteada hasta un puerto numerado en el borde del mapa; de ahí sale una banda (Sankey) cuyo grosor es su déficit anual —con una escala de potencia (`d^0.62`) para que los diez flujos sean legibles— y cuyo tono sigue el orden del ranking. Así se ve de un golpe de vista **dónde está cada mayor déficit y cuánto pesa frente a los demás**.
 
 ## Hallazgos
 
@@ -47,6 +53,7 @@
 python days/day26_water/01_fetch_data.py     # descarga capas oficiales (~18 MB)
 python days/day26_water/02_prepare_data.py   # une, calcula déficit y población
 python days/day26_water/03_plot_map.py       # genera el póster y la versión de galería
+python days/day26_water/04_plot_map_sankey.py  # genera la variante Sankey
 ```
 
 Archivos intermedios: `data/processed/day26/acuiferos.gpkg`, `acuiferos_atributos.csv`, `top_deficit.csv`, `rha.csv` y `stats.json`.
