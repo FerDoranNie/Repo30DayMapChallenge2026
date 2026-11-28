@@ -262,9 +262,9 @@
     <div class="section">
       <div class="section-title">1. Capa Cartográfica (GPU)</div>
       <div class="btn-grid">
-        <button class="mode-btn active" data-mode="epistemic">Museos vs. Ciudadana</button>
+        <button class="mode-btn" data-mode="epistemic">Museos vs. Ciudadana</button>
         <button class="mode-btn" data-mode="birds">Sesgo Ornitológico (%)</button>
-        <button class="mode-btn" data-mode="dominant">Grupo Dominante</button>
+        <button class="mode-btn active" data-mode="dominant">Grupo Dominante</button>
         <button class="mode-btn" data-mode="density">Densidad (log₁₀)</button>
       </div>
       <div id="legend-box" style="margin-top:10px;"></div>
@@ -356,7 +356,7 @@
 
     let allRows = [];
     let meta = {};
-    let currentMode = 'epistemic';
+    let currentMode = 'dominant';
     let currentDomain = 'all';
     let currentMin = 1;
     let is3D = false;
