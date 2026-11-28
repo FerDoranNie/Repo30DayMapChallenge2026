@@ -57,7 +57,7 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **24** | 24 Nov | **Network** | 🌍 Bio/Amb | ⭐ **Las arterias fracturadas de la Tierra: ríos conectados y fragmentados por orden de Strahler (8.48 M tramos, 35.85 M km)** | Python (`shapely`, `pyarrow`, `geopandas`, `pyproj`, `matplotlib`) + HydroRIVERS & Free-Flowing Rivers | [`day24`](./days/day24_network/) | ✅ Publicado |
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | ⭐ **¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera** (48,330 muestras de altitud) | Python (`numpy`, `scipy`, `rasterio`, `matplotlib`, `Pillow`) + AWS Terrain Tiles | [`day25`](./days/day25_is_this_a_map/) | ✅ Publicado |
 | **26** | 26 Nov | **Water** | 🇲🇽 México | ⭐ **La sed de un país: 286 de los 653 acuíferos sin agua disponible, 9,316 hm³/año de déficit y 77.6 millones de personas encima** | Python (`geopandas`, `matplotlib`, `shapely`) + CONAGUA, SEMARNAT & INEGI | [`day26`](./days/day26_water/) | ✅ Publicado |
-| **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | Exploración masiva de biodiversidad con DuckDB Spatial + Lonboard / MapLibre | Python (`lonboard`) | [`day27`](./days/day27_new_tool/) | ⏳ Pendiente |
+| **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | ⭐ **Los Dos Mapas de la Vida: museos, ciencia ciudadana y sesgo ornitológico en 3,570 M de registros de GBIF** | Python (`duckdb`, `lonboard`, `h3`, `shapely`, `matplotlib`) + MapLibre GL & Deck.gl | [`day27`](./days/day27_new_tool/) | ✅ Publicado |
 | **28** | 28 Nov | **Senses: Feeling** | 🇲🇽 México | Islas de calor urbano y vulnerabilidad térmica en ciudades mexicanas | Python / R (`terra`) | [`day28`](./days/day28_senses_feeling/) | ⏳ Pendiente |
 | **29** | 29 Nov | **Raster** | 🌍 Bio/Amb | Altura del dosel forestal y relieve sombreado en bosques mesófilos | R (`terra`, `rayshader`) | [`day29`](./days/day29_raster/) | ⏳ Pendiente |
 | **30** | 30 Nov | **Pen & paper** | 🦜 Aves | Cuaderno de campo de un naturalista: Mapa dibujado a mano de ruta de aves | Pluma, papel y tinta | [`day30`](./days/day30_pen_and_paper/) | ⏳ Pendiente |
@@ -226,6 +226,12 @@ Repo30DayMapChallenge2026/
 ![Día 26](outputs/gallery/day26_water_sed_de_un_pais.png)
 
 *286 acuíferos (44%) sin disponibilidad · 107 sobreexplotados · 9,316 hm³/año de déficit · 77.6 millones de personas viven sobre ellos · Río Bravo concentra 40% del déficit nacional*
+
+### Día 27
+#### Los Dos Mapas de la Vida: Museos, ciencia ciudadana y el sesgo ornitológico en 3,570 millones de registros de GBIF
+![Día 27](outputs/gallery/day27_new_tool_dos_mapas_vida.png)
+
+*3,570,154,958 registros globales de GBIF (snapshot 2026-09, 169.5 GB en S3) agregados en streaming con DuckDB a 224,691 hexágonos H3 res. 4 (4.45 MB locales) · 87.4% son observación humana (69.9% de ellas aves), mientras 97.3% de los especímenes de museos y herbarios documentan el resto de la vida y dominan el 30.0% del territorio muestreado · **Visor WebGL interactivo (sin backend):** [Explorar en GitHub Pages](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/) · [Versión nativa Lonboard](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/lonboard.html) · **Video demo de la app (40 s):** [MP4](outputs/gallery/day27_new_tool_app_demo.mp4)*
 
 **Variante Sankey:** [ver versión con los diez mayores déficits conectados al mapa](outputs/gallery/day26_water_sed_sankey.png)
 
