@@ -58,9 +58,9 @@ En esta edición los 30 mapas giran alrededor de cuatro grandes líneas de inves
 | **25** | 25 Nov | **Is this a map?** | 💡 Curioso | ⭐ **¿Esto es un mapa? México en 45 crestas: el relieve del país dibujado como una cordillera** (48,330 muestras de altitud) | Python (`numpy`, `scipy`, `rasterio`, `matplotlib`, `Pillow`) + AWS Terrain Tiles | [`day25`](./days/day25_is_this_a_map/) | ✅ Publicado |
 | **26** | 26 Nov | **Water** | 🇲🇽 México | ⭐ **La sed de un país: 286 de los 653 acuíferos sin agua disponible, 9,316 hm³/año de déficit y 77.6 millones de personas encima** | Python (`geopandas`, `matplotlib`, `shapely`) + CONAGUA, SEMARNAT & INEGI | [`day26`](./days/day26_water/) | ✅ Publicado |
 | **27** | 27 Nov | **New tool** | 🌍 Bio/Amb | ⭐ **Los Dos Mapas de la Vida: museos, ciencia ciudadana y sesgo ornitológico en 3,570 M de registros de GBIF** | Python (`duckdb`, `lonboard`, `h3`, `shapely`, `matplotlib`) + MapLibre GL & Deck.gl | [`day27`](./days/day27_new_tool/) | ✅ Publicado |
-| **28** | 28 Nov | **Senses: Feeling** | 🇲🇽 México | Islas de calor urbano y vulnerabilidad térmica en ciudades mexicanas | Python / R (`terra`) | [`day28`](./days/day28_senses_feeling/) | ⏳ Pendiente |
-| **29** | 29 Nov | **Raster** | 🌍 Bio/Amb | Altura del dosel forestal y relieve sombreado en bosques mesófilos | R (`terra`, `rayshader`) | [`day29`](./days/day29_raster/) | ⏳ Pendiente |
-| **30** | 30 Nov | **Pen & paper** | 🦜 Aves | Cuaderno de campo de un naturalista: Mapa dibujado a mano de ruta de aves | Pluma, papel y tinta | [`day30`](./days/day30_pen_and_paper/) | ⏳ Pendiente |
+| **28** | 28 Nov | **Senses: Feeling** | 🇲🇽 México | ⭐ **El calor que se siente: 15,046 colonias de 11 metrópolis y el mapa del suelo que arde** | Python (`geopandas`, `rasterio`, `requests`, `matplotlib`) + Landsat 8/9, CONAPO e INEGI | [`day28`](./days/day28_senses_feeling/) | ✅ Publicado |
+| **29** | 29 Nov | **Raster** | 🌍 Bio/Amb | ⭐ **Catedrales entre la niebla: altura del dosel (1 m) y relieve sombreado en bosques mesófilos de México** | Python (`rasterio`, `geopandas`, `scipy`, `matplotlib`) + Meta/WRI CHM & AWS Terrain | [`day29`](./days/day29_raster/) | ✅ Publicado |
+| **30** | 30 Nov | **Pen & paper** | 💡 Curioso | ⭐ **Si el Metro del mundo pasara por la CDMX: 10 grandes redes a escala real 1:1 + libreta interactiva para dibujar tu línea** | Python (`pyproj`, `shapely`, `geopandas`, `matplotlib`) + HTML5 Canvas | [`day30`](./days/day30_pen_and_paper/) | ✅ Publicado |
 
 ---
 
@@ -227,13 +227,32 @@ Repo30DayMapChallenge2026/
 
 *286 acuíferos (44%) sin disponibilidad · 107 sobreexplotados · 9,316 hm³/año de déficit · 77.6 millones de personas viven sobre ellos · Río Bravo concentra 40% del déficit nacional*
 
+**Variante Sankey:** [ver versión con los diez mayores déficits conectados al mapa](outputs/gallery/day26_water_sed_sankey.png)
+
 ### Día 27
 #### Los Dos Mapas de la Vida: Museos, ciencia ciudadana y el sesgo ornitológico en 3,570 millones de registros de GBIF
 ![Día 27](outputs/gallery/day27_new_tool_dos_mapas_vida.png)
 
-*3,570,154,958 registros globales de GBIF (snapshot 2026-09, 169.5 GB en S3) agregados en streaming con DuckDB a 224,691 hexágonos H3 res. 4 (4.45 MB locales) · 87.4% son observación humana (69.9% de ellas aves), mientras 97.3% de los especímenes de museos y herbarios documentan el resto de la vida y dominan el 30.0% del territorio muestreado · **Visor WebGL interactivo (sin backend):** [Explorar en GitHub Pages](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/) · [Versión nativa Lonboard](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/lonboard.html) · **Video demo de la app (40 s):** [MP4](outputs/gallery/day27_new_tool_app_demo.mp4)*
+*3,570,154,958 registros globales de GBIF (snapshot 2026-09, 169.5 GB en S3) agregados en streaming con DuckDB a 224,691 hexágonos H3 res. 4 (4.45 MB locales) · 87.4% son observación humana (69.9% de ellas aves), mientras 97.3% de los especímenes de museos y herbarios documentan el resto de la vida y dominan el 30.0% del territorio muestreado · **Visor WebGL interactivo (sin backend):** [Explorar en GitHub Pages](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/) · [Versión nativa Lonboard](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day27/lonboard.html) · **Video demo de la app (Global → México, 41 s):** [MP4](outputs/gallery/day27_new_tool_app_demo.mp4)*
 
-**Variante Sankey:** [ver versión con los diez mayores déficits conectados al mapa](outputs/gallery/day26_water_sed_sankey.png)
+### Día 28
+#### El calor que se siente: 15,046 colonias de 11 metrópolis mexicanas y el mapa del suelo que arde
+![Día 28](outputs/gallery/day28_senses_feeling_calor.png)
+
+*Landsat 8/9 (ST_B10) en los tres días más calurosos y despejados de la temporada seca 2024 (15 mar – 31 may) · 11 zonas metropolitanas, 15,046 AGEB y 44.5 millones de habitantes · Monterrey (50.8 °C) y León (48.5 °C) lideran; Tijuana (32.0 °C) es la más fresca · la brecha interna llega a 7.8 °C en Monterrey · **el calor de mediodía no sigue el mapa de la pobreza (ρ = +0.05)**, pero 3.5 millones de personas viven donde calor y marginación coinciden*
+
+### Día 29
+#### Catedrales entre la niebla: altura del dosel y relieve en los bosques mesófilos de México
+![Día 29](outputs/gallery/day29_raster_dosel_mesofilo.png)
+
+*8,150 km² de Bosque Mesófilo de Montaña primario (0.41% de México, INEGI Serie VII) · Tres ventanas de 16 × 16 km fusionando altura del dosel a 1 m (Meta/WRI Global Canopy Height) con relieve sombreado multidireccional (AWS Terrain Tiles z13): Sierra de Atoyac–Teotepec (Guerrero, máx. 47 m), Sierra Norte (Oaxaca, máx. 46 m) y El Triunfo (Chiapas, máx. 44 m)*
+
+### Día 30
+#### Si el Metro del mundo pasara por la CDMX (edición *Pen & paper*)
+![Día 30](outputs/gallery/day30_pen_and_paper_metros_cdmx.png)
+
+*Las 10 grandes redes de metro del planeta (Pekín, Shanghái, Moscú, Londres, Nueva York, Seúl, Tokio, Madrid, París y São Paulo) proyectadas en Azimutal Equidistante a escala métrica exacta 1:1 sobre el Valle de México con su centro histórico alineado al Zócalo (sin distorsión de Mercator) · Shanghái (831 km, radio máx. 67.1 km) abarca de Toluca a Amecameca, mientras París (246 km, 321 estaciones) concentra más estaciones en un radio menor al de la CDMX (17.8 vs. 20.6 km) · **Libreta interactiva (*Pen & paper*):** [Explorar, arrastrar, rotar y dibujar tu propia línea a mano en GitHub Pages](https://ferdorannie.github.io/Repo30DayMapChallenge2026/day30/)*
+
 
 
 ---
